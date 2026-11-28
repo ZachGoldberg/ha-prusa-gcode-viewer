@@ -686,7 +686,9 @@ class PrusaGcodeViewerCard extends HTMLElement {
       this._previous.geometry.setDrawRange(0, 0);
     }
     this._placeNozzle(split, layer);
-    if (document.activeElement !== this && this._root.activeElement !== this._el.layer) this._el.layer.value = String(layer);
+    // Not while the slider is being dragged. document.activeElement is the card itself whenever anything in
+    // it has focus (such as the Live button after a click), so only the shadow root can tell.
+    if (this._root.activeElement !== this._el.layer) this._el.layer.value = String(layer);
     this._render();
     const header = model.header;
     const parts = [`Layer ${layer} / ${layers.length}`];
